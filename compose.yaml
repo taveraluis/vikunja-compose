@@ -1,0 +1,16 @@
+services:
+  vikunja:
+    image: vikunja/vikunja:2.7.0
+    restart: unless-stopped
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: ${VIKUNJA_PUBLIC_URL:?Set VIKUNJA_PUBLIC_URL in .env}
+      VIKUNJA_SERVICE_SECRET: ${VIKUNJA_JWT_SECRET:?Set VIKUNJA_JWT_SECRET in .env}
+      VIKUNJA_SERVICE_ENABLEREGISTRATION: "false"
+      VIKUNJA_SERVICE_ENABLELINKSHARING: "false"
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+    ports:
+      - "127.0.0.1:${VIKUNJA_PORT:-3456}:3456"
+    volumes:
+      - ./data/db:/db
+      - ./data/files:/app/vikunja/files
