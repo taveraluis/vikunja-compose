@@ -1,6 +1,6 @@
 # Vikunja with Docker Compose
 
-A small self-hosted Vikunja deployment for personal tasks. The official image provides the web app, SQLite database and built-in MCP server. Cloudflare Tunnel is managed separately; this repository does not create or run a tunnel.
+A small self-hosted Vikunja deployment for personal tasks. The app listens on all host IPv4 interfaces; restrict network access with your firewall as appropriate. The official image provides the web app, SQLite database and built-in MCP server. Cloudflare Tunnel is managed separately; this repository does not create or run a tunnel.
 
 ## Prerequisites
 
@@ -27,10 +27,10 @@ A small self-hosted Vikunja deployment for personal tasks. The official image pr
    ```
 
    Public registration is disabled. Create additional users with the same command. Never put passwords in command arguments or the repository.
-5. Route the public hostname in your **existing** Cloudflare Tunnel to `http://localhost:3456` if the tunnel connector runs on the same host and shares its host network. If `cloudflared` runs in a separate container, its `localhost` refers to that container: arrange a private network path to the Docker host and adjust the loopback-only binding deliberately if necessary. Do not expose port 3456 publicly. Use the same hostname in `VIKUNJA_PUBLIC_URL`. TLS terminates at Cloudflare; protect any traffic between a remote connector and the host. Tunnel setup, credentials, DNS, and access policies are managed outside this repository.
+5. Route the public hostname in your **existing** Cloudflare Tunnel to `http://localhost:3456` if the tunnel connector runs on the same host and shares its host network. If `cloudflared` runs in a separate container, its `localhost` refers to that container: use a reachable host address or private network path to the Docker host. Port 3456 listens on all host IPv4 interfaces; host and network firewall rules determine who can reach it directly. Use the same hostname in `VIKUNJA_PUBLIC_URL`. TLS terminates at Cloudflare; protect any traffic between a remote connector and the host. Tunnel setup, credentials, DNS, and access policies are managed outside this repository.
 6. Open the HTTPS URL and sign in. The app has no default user. Add your tasks in the UI.
 
-To change the host port, set `VIKUNJA_PORT` in `.env` and update the tunnel origin to match. The port remains bound to host loopback. If the port is already in use, choose another.
+To change the host port, set `VIKUNJA_PORT` in `.env` and update the tunnel origin to match. The port binds to all host IPv4 interfaces. If the port is already in use, choose another.
 
 ## Connect Codex with MCP
 
